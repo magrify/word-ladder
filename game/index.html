@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Ladder</title>
+<style>
+  :root {
+    --bg: #141824; --panel: #1e2436; --panel2: #262e47; --ink: #eef1f8; --dim: #9aa5c0;
+    --tile: #2e3854; --tile-edge: #46527a; --good: #3fae6a; --bad: #d95555; --gold: #e8b93e;
+    --target: #7a5fd0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+  #app { max-width: 560px; margin: 0 auto; padding: 18px 16px 30px; }
+  h1 { font-size: 34px; letter-spacing: 3px; margin: 6px 0 2px; text-align: center; }
+  h1 .a { color: var(--gold); }
+  .sub { text-align: center; color: var(--dim); margin: 0 0 14px; font-size: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--tile-edge); border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 12px; }
+  .rules p { margin: 6px 0; font-size: 14.5px; line-height: 1.45; }
+  .rules b { color: var(--gold); }
+  .hud { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px;
+    color: var(--dim); margin-bottom: 10px; flex-wrap: wrap; }
+  .hud b { color: var(--ink); font-size: 15px; }
+  .goal { display: flex; align-items: center; justify-content: center; gap: 12px;
+    font-size: 15px; margin-bottom: 12px; }
+  .goal .arrow { color: var(--gold); font-size: 20px; }
+  .ladder { display: flex; flex-direction: column; gap: 7px; align-items: center; }
+  .rung { display: flex; gap: 7px; }
+  .tile { width: 52px; height: 58px; border-radius: 9px; background: var(--tile);
+    border: 2px solid var(--tile-edge); display: flex; align-items: center; justify-content: center;
+    font-size: 27px; font-weight: 700; letter-spacing: 1px; user-select: none; }
+  .rung.start .tile { background: #31456e; border-color: #5b7fc0; }
+  .rung.target .tile { background: var(--target); border-color: #a68ef0; }
+  .rung.current .tile { cursor: pointer; }
+  .rung.current .tile.sel { border-color: var(--gold); background: #4a3f1e; }
+  .rung.done .tile { background: #274435; border-color: var(--good); }
+  .rung.win .tile { background: var(--good); border-color: #7fd79e; }
+  .tile.shake { animation: shake .3s; border-color: var(--bad); }
+  @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .msg { min-height: 22px; text-align: center; font-size: 14.5px; margin: 10px 0 4px; }
+  .msg.bad { color: var(--bad); } .msg.good { color: var(--good); }
+  .keys { display: flex; flex-direction: column; gap: 6px; align-items: center; margin-top: 8px; }
+  .krow { display: flex; gap: 5px; }
+  .key { min-width: 34px; height: 44px; padding: 0 4px; border-radius: 7px; border: 1px solid var(--tile-edge);
+    background: var(--panel2); color: var(--ink); font-size: 16px; font-weight: 600; cursor: pointer; }
+  .key:hover { background: #323d5f; }
+  .btns { display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+  button.act { padding: 10px 16px; border-radius: 9px; border: 1px solid var(--tile-edge);
+    background: var(--panel2); color: var(--ink); font-size: 14.5px; font-weight: 600; cursor: pointer; }
+  button.act.primary { background: var(--gold); color: #241d05; border-color: var(--gold); }
+  button.act:hover { filter: brightness(1.15); }
+  .big { text-align: center; font-size: 21px; margin: 8px 0; }
+  .stars { text-align: center; font-size: 30px; color: var(--gold); letter-spacing: 6px; min-height: 38px; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
